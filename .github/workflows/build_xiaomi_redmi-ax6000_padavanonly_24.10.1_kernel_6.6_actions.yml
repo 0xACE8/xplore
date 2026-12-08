@@ -42,10 +42,10 @@ on:
 
 env:
   ## hardware & repo info
-  TARGET_MODEL:         redmi_ax6000
+  TARGET_MODEL:         xiaomi_redmi-ax6000
   TARGET_CHIPS:         mt7986a
   TARGET_MEDIA:         512mb_nand
-  OUTPUT_FILES:         xplorewrt-24.10.1-mt7986a-redmi_ax6000-512mb_nand
+  OUTPUT_FILES:         xplorewrt-24.10.1-mt7986a-xiaomi_redmi-ax6000-512mb_nand
   TZ: "Asia/Tokyo"
   ## github token
   GITHUB_TOKEN:         ${{ secrets.ACCESS_TOKEN }}
