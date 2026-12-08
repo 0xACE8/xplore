@@ -9,7 +9,7 @@
 # 説明: GitHub Actionsのモジュール化を活用し、プライバシーとセキュリティを確保したOpenWrtビルド。
 #
 
-name: Build netcore_n60-pro padavanonly 24.10.1 kernel 6.6 actions.
+name: Build xiaomi redmi-ax6000 padavanonly 24.10.1 kernel 6.6 actions.
 
 on:
   workflow_dispatch:
