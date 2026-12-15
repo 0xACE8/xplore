@@ -57,9 +57,9 @@ env:
   PRIVATE_DATA:         ${{ secrets.XPLOREWRT_DTCORE }}
   FIRMWARE_SHA:         ${{ secrets.FIREMWARE_SHA512 }}
   ## immortalwrt source
-  GIT_REPO_URL:         ${{ secrets.PADAVANONLY_BASE }}
+  GIT_REPO_URL:         ${{ secrets.RP_ANNAWRT_URL_LINK }}
   ## immortalwrt 25.12
-  GIT_HEAD_REF:         openwrt-24.10-6.6
+  GIT_HEAD_REF:         openwrt-24.10
   PLUGINS_2512:         ${{ github.workspace }}/${{ secrets.PLUGINS_2512_XPL }}
   PATCH_IM2410:         ${{ github.workspace }}/${{ secrets.SRC_PATCH_IM2410 }}
   FEEDS_IM2512:         ${{ github.workspace }}/${{ secrets.ADD_FEEDS_IM2512 }}
