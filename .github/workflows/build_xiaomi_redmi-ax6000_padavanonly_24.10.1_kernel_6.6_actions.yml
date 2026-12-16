@@ -173,7 +173,6 @@ jobs:
         GH_TOKEN: ${{ env.ACCESS_TOKEN }}
       run: |
         ${{ env.DWLOAD_CACHE }}
-        ls
         [ -d ".sccache" ] && rm -rf .sccache || true
 
     - name: Update & Install Feeds (フィードの更新とインストール)
@@ -226,13 +225,11 @@ jobs:
       working-directory: ./openwrt
       id: compile
       env:
-        export CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
-        export CARGO_PROFILE_RELEASE_LTO: "true"
-        export CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
-        export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS: "-C target-cpu=cortex-a53 -C target-feature=+crypto,+crc,+neon"
+        CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
+        CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS: "-C target-cpu=cortex-a53 -C target-feature=+crc,+crypto"
       run: |
         echo -e "$(nproc) thread compile"
-        make -j$(nproc) || make -j1 V=s
+        make -j$(nproc) || make -j$(nproc) V=s
         echo "FILE_DATE=$(date +"%Y%m%d%H%M")" >> $GITHUB_ENV
 
     - name: Organize Files (ファイルの整理)
