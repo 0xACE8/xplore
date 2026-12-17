@@ -221,12 +221,20 @@ jobs:
         find dl -size -1024c -exec ls -l {} \;
         find dl -size -1024c -exec rm -f {} \;
 
-    - name: Compile Firmware (ファームウェアのコンパイル)
+    - name: Build Rust Host Toolchain (with verbose log on failure)
       working-directory: ./openwrt
-      id: compile
       env:
         CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
         CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS: "-C target-cpu=cortex-a53 -C target-feature=+crc,+crypto"
+      run: |
+         make package/feeds/packages/rust/host/compile V=s || {
+           echo "=== Rust Host Build Failed ==="
+           exit 1
+         }
+
+    - name: Compile Firmware (ファームウェアのコンパイル)
+      working-directory: ./openwrt
+      id: compile
       run: |
         echo -e "$(nproc) thread compile"
         make -j$(nproc) || make -j$(nproc) V=s
