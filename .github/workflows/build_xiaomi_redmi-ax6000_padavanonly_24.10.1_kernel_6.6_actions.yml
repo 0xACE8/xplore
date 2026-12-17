@@ -228,7 +228,12 @@ jobs:
         CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS: "-C target-cpu=cortex-a53 -C target-feature=+crc,+crypto"
       run: |
          make package/feeds/packages/rust/host/compile V=s || {
-           echo "=== Rust Host Build Failed ==="
+           echo "=== Check OOM killer ==="
+           dmesg -T | grep -iE "killed process|out of memory" | tail -n 20 || true
+           echo "=== Re-run x.py with verbose output (last 100 lines) ==="
+           CARGO_HOME=/build/dl/cargo python3 /build/build_dir/target-aarch64_cortex-a53_musl/host/rustc-1.96.1-src/x.py \
+             --build-dir /build/build_dir/target-aarch64_cortex-a53_musl/host/rustc-1.96.1-src/build \
+             -v build llvm 2>&1 | tail -n 100
            exit 1
          }
 
